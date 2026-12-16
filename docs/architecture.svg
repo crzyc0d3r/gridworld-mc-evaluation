@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="643" height="718" viewBox="0 0 643 718" role="img" aria-labelledby="title description">
+  <title id="title">Monte Carlo policy evaluation in a gridworld workflow from random policy pi(a|s) = 1/4 to RMSE comparison + plot</title>
+  <desc id="description">random policy pi(a|s) = 1/4 → sample episodes (mdp.sample_episode). sample episodes (mdp.sample_episode) → backward pass: G_t = R + gamma * G_(t+1). backward pass: G_t = R + gamma * G_(t+1) → average returns per state (first-visit / every-visit). average returns per state (first-visit / every-visit) → Monte Carlo estimate of v_pi. random policy pi(a|s) = 1/4 → transition model P^pi, r^pi. transition model P^pi, r^pi → linear solve (I - gamma P) v = r. linear solve (I - gamma P) v = r → exact v_pi. Monte Carlo estimate of v_pi → RMSE comparison + plot. exact v_pi → RMSE comparison + plot.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-rank" class="glyph"><path d="M6 9h36M6 24h26M6 39h15" stroke-width="6"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="i-stack" class="glyph"><path d="M3 14 24 4l21 10-21 10ZM3 24l21 10 21-10M3 34l21 10 21-10"/></g>
+    <g id="i-tune" class="glyph"><path d="M5 10h21m10 0h7M5 24h7m10 0h21M5 38h19m10 0h9"/><circle cx="31" cy="10" r="5"/><circle cx="17" cy="24" r="5"/><circle cx="29" cy="38" r="5"/></g>
+  </defs>
+  <rect x="1" y="1" width="641" height="716" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M262.62,68.26 C248.06,79.42 231.57,92.07 215.98,104.02" class="edge-bg"/><path d="M262.62,68.26 C248.06,79.42 231.57,92.07 215.98,104.02" class="edge"/><polygon class="arrow" points="218.31,106.77 207.95,110.18 213.93,101.05"/></g>
+    <g class="gray"><path d="M155.69,189.33 C155.61,198.97 155.52,209.51 155.43,219.72" class="edge-bg"/><path d="M155.69,189.33 C155.61,198.97 155.52,209.51 155.43,219.72" class="edge"/><polygon class="arrow" points="159.04,219.61 155.35,229.88 151.83,219.55"/></g>
+    <g class="gray"><path d="M162.84,310.33 C164.89,320.08 167.13,330.75 169.3,341.08" class="edge-bg"/><path d="M162.84,310.33 C164.89,320.08 167.13,330.75 169.3,341.08" class="edge"/><polygon class="arrow" points="172.79,340.14 171.38,350.96 165.73,341.62"/></g>
+    <g class="gray"><path d="M184.08,431.34 C185.13,440.97 186.28,451.51 187.4,461.73" class="edge-bg"/><path d="M184.08,431.34 C185.13,440.97 186.28,451.51 187.4,461.73" class="edge"/><polygon class="arrow" points="190.98,461.27 188.51,471.91 183.81,462.06"/></g>
+    <g class="gray"><path d="M349.39,68.26 C363.94,79.42 380.43,92.07 396.03,104.02" class="edge-bg"/><path d="M349.39,68.26 C363.94,79.42 380.43,92.07 396.03,104.02" class="edge"/><polygon class="arrow" points="398.08,101.05 404.06,110.18 393.69,106.77"/></g>
+    <g class="gray"><path d="M456.32,189.33 C456.4,198.97 456.48,209.51 456.57,219.72" class="edge-bg"/><path d="M456.32,189.33 C456.4,198.97 456.48,209.51 456.57,219.72" class="edge"/><polygon class="arrow" points="460.17,219.55 456.66,229.88 452.96,219.61"/></g>
+    <g class="gray"><path d="M455.91,310.51 C454.69,352.29 452.72,419.94 451.39,465.42" class="edge-bg"/><path d="M455.91,310.51 C454.69,352.29 452.72,419.94 451.39,465.42" class="edge"/><polygon class="arrow" points="454.99,465.52 451.09,475.71 447.79,465.31"/></g>
+    <g class="gray"><path d="M233.59,552.35 C245.73,563.52 259.13,575.85 271.62,587.34" class="edge-bg"/><path d="M233.59,552.35 C245.73,563.52 259.13,575.85 271.62,587.34" class="edge"/><polygon class="arrow" points="273.8,584.45 278.94,594.08 268.92,589.76"/></g>
+    <g class="gray"><path d="M411.82,548.27 C397.73,560.55 381.57,574.63 366.67,587.61" class="edge-bg"/><path d="M411.82,548.27 C397.73,560.55 381.57,574.63 366.67,587.61" class="edge"/><polygon class="arrow" points="369.2,590.19 359.06,594.24 364.46,584.75"/></g>
+    <g class="ink"><rect class="node" x="151" y="0" width="310" height="68" rx="14"/><circle class="well" cx="182" cy="34" r="20"/><use xlink:href="#i-shield" transform="translate(168.8,20.8) scale(.55)"/><text x="327" y="40" class="main">random policy pi(a|s) = 1/4</text></g>
+    <g class="green"><rect class="node" x="20" y="113" width="272" height="76" rx="14"/><circle class="well" cx="51" cy="151" r="20"/><use xlink:href="#i-rank" transform="translate(37.8,137.8) scale(.55)"/><text x="177" y="145.5" class="main">sample episodes</text><text x="177" y="168.5" class="sub">(mdp.sample_episode)</text></g>
+    <g class="violet"><rect class="node" x="0" y="234.01" width="310" height="76" rx="14"/><circle class="well" cx="31" cy="272.01" r="20"/><use xlink:href="#i-tune" transform="translate(17.8,258.81) scale(.55)"/><text x="176" y="266.51" class="main">backward pass:</text><text x="176" y="289.51" class="sub">G_t = R + gamma * G_(t+1)</text></g>
+    <g class="blue"><rect class="node" x="33.5" y="355.01" width="293" height="76" rx="14"/><circle class="well" cx="64.5" cy="393.01" r="20"/><use xlink:href="#i-doc" transform="translate(51.3,379.81) scale(.55)"/><text x="201" y="387.51" class="main">average returns per state</text><text x="201" y="410.51" class="sub">(first-visit / every-visit)</text></g>
+    <g class="green"><rect class="node" x="49.5" y="476.01" width="287" height="76" rx="14"/><circle class="well" cx="80.5" cy="514.01" r="20"/><use xlink:href="#i-bars" transform="translate(67.3,500.81) scale(.55)"/><text x="214" y="508.51" class="main">Monte Carlo estimate of</text><text x="214" y="531.51" class="main">v_pi</text></g>
+    <g class="violet"><rect class="node" x="321" y="113" width="270" height="76" rx="14"/><circle class="well" cx="352" cy="151" r="20"/><use xlink:href="#i-chip" transform="translate(338.8,137.8) scale(.55)"/><text x="477" y="145.5" class="main">transition model P^pi,</text><text x="477" y="168.5" class="main">r^pi</text></g>
+    <g class="blue"><rect class="node" x="337" y="234.01" width="240" height="76" rx="14"/><circle class="well" cx="368" cy="272.01" r="20"/><use xlink:href="#i-stack" transform="translate(354.8,258.81) scale(.55)"/><text x="478" y="266.51" class="main">linear solve</text><text x="478" y="289.51" class="sub">(I - gamma P) v = r</text></g>
+    <g class="blue"><rect class="node" x="369" y="480.01" width="162" height="68" rx="14"/><circle class="well" cx="400" cy="514.01" r="20"/><use xlink:href="#i-stack" transform="translate(386.8,500.81) scale(.55)"/><text x="471" y="520.01" class="main">exact v_pi</text></g>
+    <g class="ink"><rect class="node" x="172" y="597.01" width="292" height="68" rx="14"/><circle class="well" cx="203" cy="631.01" r="20"/><use xlink:href="#i-scale" transform="translate(189.8,617.81) scale(.55)"/><text x="339" y="637.01" class="main">RMSE comparison + plot</text></g>
+  </g>
+</svg>
