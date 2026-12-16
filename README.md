@@ -1,34 +1,27 @@
-# gridworld-mc-evaluation
+# Monte Carlo policy evaluation in a gridworld
 
-Markov decision processes and value functions, made concrete: a 4x4
-gridworld defined as an explicit MDP 5-tuple, plus **Monte Carlo policy
-evaluation** that estimates the state-value function `v_pi` of the
-equiprobable random policy from sampled episodes alone -- and checks the
-estimate against the exact answer obtained by solving the Bellman
-expectation equation as a linear system.
+Estimate the value of each state in a 4×4 gridworld from sampled
+episodes. The policy chooses each of four actions with equal probability.
+Compare first-visit and every-visit Monte Carlo estimates against the
+exact solution of the Bellman expectation equation.
 
-## Why
+## From an episode to a value estimate
 
-Almost every RL algorithm is stated in the language of MDPs and value
-functions, and Monte Carlo evaluation is the simplest bridge between the
-formalism and working code:
+The grid has 16 states, deterministic transitions and a reward of −1 per
+step. Given discount $`\gamma`$, a backward pass computes each return.
 
-- **MDP as a 5-tuple** `(S, A, P, R, gamma)`: 16 states, 4 actions,
-  deterministic transitions, -1 reward per step, configurable discount.
-- **Returns and discounting**: episode returns `G_t = R_{t+1} + gamma * G_{t+1}`
-  are computed with a single backward pass over each trajectory.
-- **Policies and state-value functions**: `v_pi(s) = E[G_t | S_t = s]`
-  is estimated by averaging observed returns per state (first-visit and
-  every-visit variants), which requires *no knowledge of the transition
-  model* -- exactly the model-free setting.
-- **Ground truth for free**: because the gridworld is tiny, we can also
-  solve `v = r + gamma * P v` exactly and measure how the Monte Carlo
-  estimate converges (RMSE vs number of episodes).
+```math
+G_t=R_{t+1}+\gamma G_{t+1}
+```
 
-With `gamma = 1.0` the exact values reproduce the classic result for this
-gridworld (corner-adjacent states around -14, the center of the far
-diagonal around -22): each value is minus the expected number of random
-steps to reach a terminal corner.
+The value $`v_\pi(s)=\mathbb{E}_\pi[G_t\mid S_t=s]`$ is the expected return
+starting in state $`s`$. First-visit Monte Carlo uses the first return from
+each state in an episode. Every-visit Monte Carlo includes repeated visits.
+
+For a reference, solve $`v=r_\pi+\gamma P_\pi v`$ with terminal values fixed
+at zero. The demo reports root mean squared error as episode count grows.
+With $`\gamma=1`$, each value is the negative expected number of steps to
+reach a terminal corner.
 
 ## Code map
 
@@ -40,18 +33,7 @@ steps to reach a terminal corner.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    PI["random policy pi(a|s) = 1/4"] --> EP["sample episodes<br/>(mdp.sample_episode)"]
-    EP --> RET["backward pass:<br/>G_t = R + gamma * G_(t+1)"]
-    RET --> AVG["average returns per state<br/>(first-visit / every-visit)"]
-    AVG --> VHAT["Monte Carlo estimate of v_pi"]
-    PI --> MODEL["transition model P^pi, r^pi"]
-    MODEL --> SOLVE["linear solve<br/>(I - gamma P) v = r"]
-    SOLVE --> VEX["exact v_pi"]
-    VHAT --> CMP["RMSE comparison + plot"]
-    VEX --> CMP
-```
+![Monte Carlo policy evaluation in a gridworld workflow from random policy pi(a|s) = 1/4 to RMSE comparison + plot](docs/architecture.svg)
 
 ## Run it
 
